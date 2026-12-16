@@ -9,6 +9,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Planned features go here
+
+### Changed
+
+- Planned changes go here
+
+### Fixed
+
+- Planned fixes go here
+
+## [v0.3.0] - 2026-12-16
+
+### Added
+
 - Trigger PiP keyboard shortcut, for sites where the browser won't auto-PiP on its own
 - Custom Sites option (Options > Custom Sites) to run the extension on sites it doesn't cover by default
 - 'Allow on all sites' option, off by default and revocable at any time
@@ -85,7 +99,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Chrome Manifest V3
 - Service worker architecture
 
-[Unreleased]: https://github.com/seanharsh/Better-Auto-PiP/compare/v0.2.1...HEAD
+[Unreleased]: https://github.com/seanharsh/Better-Auto-PiP/compare/v0.3.0...HEAD
+[v0.3.0]: https://github.com/seanharsh/Better-Auto-PiP/compare/v0.2.1...v0.3.0
 [v0.2.1]: https://github.com/seanharsh/Better-Auto-PiP/compare/v0.2.0...v0.2.1
 [v0.2.0]: https://github.com/seanharsh/Better-Auto-PiP/compare/v0.1.0...v0.2.0
 [v0.1.0]: https://github.com/seanharsh/Better-Auto-PiP/releases/tag/v0.1.0
