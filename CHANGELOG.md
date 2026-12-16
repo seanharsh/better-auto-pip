@@ -9,14 +9,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- Planned features go here
+- Trigger PiP keyboard shortcut, for sites where the browser won't auto-PiP on its own
+- Custom Sites option (Options > Custom Sites) to run the extension on sites it doesn't cover by default
+- 'Allow on all sites' option, off by default and revocable at any time
+- Picture-in-Picture support for videos inside cross-origin iframes, by mirroring the video to the top frame
+- Prompt that explains and opens the browser's own "Automatic picture-in-picture" site setting when it's blocking auto-PiP
 
 ### Changed
 
-- Planned changes go here
+- Vivaldi web panel collapse is now detected directly instead of through size thresholds and polling, and panels get their own per-site switch and delay
 
 ### Fixed
 
+- Vivaldi detection race condition that made it always report "not Vivaldi", and the settings page showing the wrong version number
+- Tab-switch delay not being honoured, a pending PiP not being cancelled on return/close, and the per-site tab-switch toggle not being respected from the floating button
+- PiP breaking in tabs that were already open across an extension reload or update
+- Auto-PiP setup prompt appearing on sites where the browser's own auto-PiP had already worked
+- Extension not exiting PiP automatically on sites where it's turned off
+- Trigger PiP shortcut's description incorrectly suggesting it could share a key with Vivaldi's panel shortcut
 - Video sometimes staying on a black frame (audio still playing) after switching back to its tab and exiting Picture-in-Picture (#7)
 
 ## [v0.2.1] - 2026-01-21
