@@ -17,7 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- Planned fixes go here
+- Video sometimes staying on a black frame (audio still playing) after switching back to its tab and exiting Picture-in-Picture (#7)
 
 ## [v0.2.1] - 2026-01-21
 

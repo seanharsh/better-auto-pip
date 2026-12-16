@@ -616,7 +616,29 @@
         }
       } catch { }
     }, { passive: true });
-    document.addEventListener("leavepictureinpicture", () => state.isInPiP = false, { passive: true });
+    document.addEventListener("leavepictureinpicture", (e) => {
+      state.isInPiP = false;
+      nudgeRepaint(e.target);
+    }, { passive: true });
+  }
+
+  // Chrome sometimes leaves the originating <video> painted on a stale/black frame (while audio keeps
+  // playing) after its Picture-in-Picture window closes - the compositor doesn't repaint that layer on
+  // its own. Forcing a layer change and reverting it gets Chrome to repaint with a fresh frame.
+  function nudgeRepaint(video) {
+    if (!(video instanceof HTMLVideoElement)) return;
+    // "leavepictureinpicture" can fire just before visibilitychange settles to "visible" (order
+    // isn't guaranteed), so check visibility once the frame actually paints, not right now.
+    requestAnimationFrame(() => {
+      if (!video.isConnected || video.paused || document.visibilityState !== "visible") return;
+      try {
+        const prevTransform = video.style.transform;
+        video.style.transform = `${prevTransform} translateZ(0)`.trim();
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+          try { video.style.transform = prevTransform; } catch { }
+        }));
+      } catch { }
+    });
   }
 
   async function handleVisibilityChange() {
